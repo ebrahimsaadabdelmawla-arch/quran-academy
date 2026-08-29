@@ -27,10 +27,37 @@
             color: var(--dark-text);
             line-height: 1.6;
             overflow-x: hidden;
-            padding-bottom: 40px; /* مساحة للشريط المتحرك */
+            padding-bottom: 45px;
         }
 
         a { text-decoration: none; color: inherit; transition: 0.3s; }
+
+        /* --- Audio Player Bar --- */
+        .quran-audio-bar {
+            background-color: #2c5249;
+            color: white;
+            padding: 8px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 14px;
+        }
+
+        .audio-controls {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .audio-btn {
+            background: var(--accent-gold);
+            color: black;
+            border: none;
+            padding: 4px 12px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: 700;
+        }
 
         /* --- Header & Nav --- */
         header {
@@ -131,7 +158,7 @@
             font-size: 18px;
         }
 
-        /* --- Programs Section (3 Cards) --- */
+        /* --- Programs Section --- */
         .programs {
             padding: 60px 100px;
             background-color: #F9FDFB;
@@ -261,10 +288,10 @@
 
         .price-features i { color: var(--primary-green); }
 
-        /* --- Floating Social Buttons (WhatsApp & Facebook) --- */
+        /* --- Floating Social Buttons --- */
         .social-float-container {
             position: fixed;
-            bottom: 50px;
+            bottom: 60px;
             right: 30px;
             display: flex;
             flex-direction: column;
@@ -272,7 +299,7 @@
             z-index: 1001;
         }
 
-        .whatsapp-float {
+        .whatsapp-float, .facebook-float {
             background-color: white;
             padding: 10px 18px;
             border-radius: 50px;
@@ -295,17 +322,6 @@
             font-size: 24px;
         }
 
-        .facebook-float {
-            background-color: white;
-            padding: 10px 18px;
-            border-radius: 50px;
-            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            font-weight: 700;
-        }
-
         .facebook-icon-circle {
             background-color: #1877F2;
             color: white;
@@ -319,39 +335,18 @@
         }
 
         /* --- Marquee Footer Bar --- */
-        .ticker-wrap {
+        .footer-marquee {
             position: fixed;
             bottom: 0;
+            left: 0;
             width: 100%;
-            overflow: hidden;
-            height: 38px;
             background-color: var(--primary-green);
-            padding-left: 100%;
-            box-sizing: content-box;
-            z-index: 1002;
-        }
-
-        .ticker-wrap .ticker {
-            display: inline-block;
-            height: 38px;
-            line-height: 38px;
-            white-space: nowrap;
-            padding-right: 100%;
-            box-sizing: content-box;
-            animation: ticker 18s linear infinite;
-        }
-
-        .ticker-wrap .ticker-item {
-            display: inline-block;
-            padding: 0 2rem;
-            font-size: 14px;
             color: white;
+            padding: 8px 0;
             font-weight: 700;
-        }
-
-        @keyframes ticker {
-            0% { transform: translate3d(0, 0, 0); }
-            100% { transform: translate3d(-100%, 0, 0); }
+            font-size: 15px;
+            z-index: 2000;
+            border-top: 2px solid var(--accent-gold);
         }
 
         /* --- Responsiveness --- */
@@ -369,6 +364,16 @@
     </style>
 </head>
 <body>
+
+    <div class="quran-audio-bar">
+        <span><i class="fa-solid fa-volume-high"></i> تلاوة القرآن الكريم (مشاري العفاسي)</span>
+        <div class="audio-controls">
+            <button class="audio-btn" id="playBtn" onclick="toggleAudio()"><i class="fa-solid fa-play"></i> تشغيل الصوت</button>
+        </div>
+    </div>
+    <audio id="quranAudio" loop preload="auto">
+        <source src="https://server8.mp3quran.net/afs/001.mp3" type="audio/mpeg">
+    </audio>
 
     <header>
         <div class="logo-container">
@@ -480,13 +485,36 @@
         </a>
     </div>
 
-    <div class="ticker-wrap">
-        <div class="ticker">
-            <div class="ticker-item">تصميم مهندس ابراهيم سعد - للتواصل: 01101475409</div>
-            <div class="ticker-item">تصميم مهندس ابراهيم سعد - للتواصل: 01101475409</div>
-            <div class="ticker-item">تصميم مهندس ابراهيم سعد - للتواصل: 01101475409</div>
-        </div>
+    <div class="footer-marquee">
+        <marquee direction="right" scrollamount="6">
+            تصميم مهندس ابراهيم سعد - للتواصل: 01101475409 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; تصميم مهندس ابراهيم سعد - للتواصل: 01101475409
+        </marquee>
     </div>
 
+    <script>
+        const audio = document.getElementById('quranAudio');
+        const playBtn = document.getElementById('playBtn');
+
+        function toggleAudio() {
+            if (audio.paused) {
+                audio.play();
+                playBtn.innerHTML = '<i class="fa-solid fa-pause"></i> إيقاف مؤقت';
+            } else {
+                audio.pause();
+                playBtn.innerHTML = '<i class="fa-solid fa-play"></i> تشغيل الصوت';
+            }
+        }
+
+        // تشغيل الصوت تلقائياً مع أول لمسة أو ضغطة للعميل على الصفحة
+        document.addEventListener('click', function startAudio() {
+            if (audio.paused) {
+                audio.play().then(() => {
+                    playBtn.innerHTML = '<i class="fa-solid fa-pause"></i> إيقاف مؤقت';
+                }).catch(() => {});
+            }
+            document.removeEventListener('click', startAudio);
+        }, { once: true });
+    </script>
 </body>
 </html>
+
