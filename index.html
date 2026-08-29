@@ -111,6 +111,7 @@
             padding: 10px 25px;
             border-radius: 5px;
             font-weight: 700;
+            display: inline-block;
         }
 
         .btn-gold-text {
@@ -156,6 +157,7 @@
             border-radius: 5px;
             font-weight: 700;
             font-size: 18px;
+            display: inline-block;
         }
 
         /* --- Programs Section --- */
@@ -166,13 +168,13 @@
 
         .grid {
             display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 30px;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
         }
 
         .card {
             background: white;
-            padding: 30px;
+            padding: 30px 20px;
             border-radius: 10px;
             text-align: center;
             box-shadow: var(--card-shadow);
@@ -195,16 +197,17 @@
         .card:nth-child(1) .card-icon { background-color: #E6FFFA; color: #38B2AC; }
         .card:nth-child(2) .card-icon { background-color: #EBF8FF; color: #3182CE; }
         .card:nth-child(3) .card-icon { background-color: #FAF5FF; color: #805AD5; }
+        .card:nth-child(4) .card-icon { background-color: #FEFCBF; color: #D69E2E; }
 
         .card h3 {
-            font-size: 20px;
+            font-size: 19px;
             font-weight: 700;
             margin-bottom: 10px;
         }
 
         .card p.english-subtitle {
             font-family: 'Open Sans', sans-serif;
-            font-size: 14px;
+            font-size: 13px;
             color: #777;
             margin-bottom: 25px;
         }
@@ -220,7 +223,7 @@
 
         /* --- Pricing Section --- */
         .pricing {
-            padding: 80px 100px;
+            padding: 80px 50px;
             background-color: #FFFFFF;
         }
 
@@ -234,23 +237,25 @@
 
         .pricing-grid {
             display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 30px;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
         }
 
         .price-card {
             background: #F9FDFB;
             border: 2px solid #E2E8F0;
             border-radius: 15px;
-            padding: 40px 30px;
+            padding: 35px 20px;
             text-align: center;
             position: relative;
             transition: 0.3s;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
         }
 
         .price-card.popular {
             border-color: var(--accent-gold);
-            transform: scale(1.05);
             box-shadow: 0 8px 25px rgba(0,0,0,0.1);
             background: #FFF;
         }
@@ -268,9 +273,9 @@
             font-weight: 700;
         }
 
-        .price-card h4 { font-size: 22px; color: var(--primary-green); margin-bottom: 15px; }
-        .price { font-size: 36px; font-weight: 900; color: #2D3748; margin-bottom: 20px; }
-        .price span { font-size: 16px; font-weight: 400; color: #718096; }
+        .price-card h4 { font-size: 20px; color: var(--primary-green); margin-bottom: 15px; }
+        .price { font-size: 32px; font-weight: 900; color: #2D3748; margin-bottom: 20px; }
+        .price span { font-size: 15px; font-weight: 400; color: #718096; }
 
         .price-features {
             list-style: none;
@@ -284,6 +289,7 @@
             display: flex;
             align-items: center;
             gap: 10px;
+            font-size: 14px;
         }
 
         .price-features i { color: var(--primary-green); }
@@ -353,8 +359,7 @@
         @media (max-width: 1024px) {
             header, .hero, .programs, .pricing { padding: 30px; }
             .hero { text-align: center; align-items: center; }
-            .grid, .pricing-grid { grid-template-columns: repeat(2, 1fr); gap: 20px; }
-            .price-card.popular { transform: none; }
+            .pricing-grid, .grid { grid-template-columns: repeat(2, 1fr); gap: 20px; }
         }
 
         @media (max-width: 768px) {
@@ -368,10 +373,10 @@
     <div class="quran-audio-bar">
         <span><i class="fa-solid fa-volume-high"></i> تلاوة القرآن الكريم (مشاري العفاسي)</span>
         <div class="audio-controls">
-            <button class="audio-btn" id="playBtn" onclick="toggleAudio()"><i class="fa-solid fa-play"></i> تشغيل الصوت</button>
+            <button class="audio-btn" id="playBtn" onclick="toggleAudio()"><i class="fa-solid fa-pause"></i> إيقاف مؤقت</button>
         </div>
     </div>
-    <audio id="quranAudio" loop preload="auto">
+    <audio id="quranAudio" loop preload="auto" autoplay>
         <source src="https://server8.mp3quran.net/afs/001.mp3" type="audio/mpeg">
     </audio>
 
@@ -384,12 +389,12 @@
             <ul>
                 <li><a href="#programs">البرامج التعليمية</a></li>
                 <li><a href="#pricing">باقات الاشتراكات</a></li>
-                <li><a href="https://wa.me/201025148353">تواصل معنا</a></li>
+                <li><a href="https://wa.me/201025148353?text=السلام%20علكم،%20أود%20الاستفسار%20عن%20أكاديمية%20المحمود">تواصل معنا</a></li>
             </ul>
         </nav>
         <div class="cta-buttons">
-            <a href="https://wa.me/201025148353" class="btn-green">Register Now</a>
-            <a href="https://wa.me/201025148353" class="btn-gold-text">سجل الآن</a>
+            <a href="https://wa.me/201025148353?text=السلام%20عليكم،%20أود%20التسجيل%20في%20الأكاديمية" class="btn-green">Register Now</a>
+            <a href="https://wa.me/201025148353?text=السلام%20عليكم،%20أود%20التسجيل%20في%20الأكاديمية" class="btn-gold-text">سجل الآن</a>
         </div>
     </header>
 
@@ -397,7 +402,7 @@
         <div class="hero-content">
             <h2>اكاديمية المحمود لتحفيظ القرآن الكريم<br> خيركم من تعلم القرآن وعلمه</h2>
             <p>انضم إلينا اليوم لتعلم وحفظ القرآن الكريم عبر برامجنا المتخصصة.</p>
-            <a href="https://wa.me/201025148353" class="btn-gold">التسجيل في الحلقات</a>
+            <a href="https://wa.me/201025148353?text=السلام%20عليكم،%20أود%20التسجيل%20في%20الحلقات" class="btn-gold">التسجيل في الحلقات</a>
         </div>
     </section>
 
@@ -407,19 +412,25 @@
                 <div class="card-icon"><i class="fa-solid fa-child"></i></div>
                 <h3>حفظ الأطفال</h3>
                 <p class="english-subtitle">Children's Memorization</p>
-                <a href="https://wa.me/201025148353" class="btn-card">احجز مقعدك</a>
+                <a href="https://wa.me/201025148353?text=السلام%20عليكم،%20أود%20حجز%20مقعد%20في%20برنامج%20حفظ%20الأطفال" class="btn-card">احجز مقعدك</a>
             </div>
             <div class="card">
                 <div class="card-icon"><i class="fa-solid fa-chalkboard-user"></i></div>
                 <h3>التجويد والإتقان</h3>
                 <p class="english-subtitle">Tajweed & Mastery</p>
-                <a href="https://wa.me/201025148353" class="btn-card">احجز مقعدك</a>
+                <a href="https://wa.me/201025148353?text=السلام%20عليكم،%20أود%20حجز%20مقعد%20في%20برنامج%20التجويد%20والإتقان" class="btn-card">احجز مقعدك</a>
             </div>
             <div class="card">
                 <div class="card-icon"><i class="fa-solid fa-globe"></i></div>
                 <h3>الحلقات المباشرة (أونلاين)</h3>
                 <p class="english-subtitle">Live Online Classes</p>
-                <a href="https://wa.me/201025148353" class="btn-card">احجز مقعدك</a>
+                <a href="https://wa.me/201025148353?text=السلام%20عليكم،%20أود%20حجز%20مقعد%20في%20الحلقات%20المباشرة" class="btn-card">احجز مقعدك</a>
+            </div>
+            <div class="card">
+                <div class="card-icon"><i class="fa-solid fa-file-signature"></i></div>
+                <h3>متابعة وتقارير دورية</h3>
+                <p class="english-subtitle">Periodic Progress Reports</p>
+                <a href="https://wa.me/201025148353?text=السلام%20عليكم،%20أود%20الاستفسار%20عن%20متابعة%20التقارير%20الدورية" class="btn-card">استفسر الآن</a>
             </div>
         </div>
     </section>
@@ -428,40 +439,60 @@
         <h3 class="section-title">خطط الاشتراكات الشهريّة</h3>
         <div class="pricing-grid">
             <div class="price-card">
-                <h4>الباقة الأساسية</h4>
-                <div class="price">400 <span>ج.م / شهرياً</span></div>
-                <ul class="price-features">
-                    <li><i class="fa-solid fa-check"></i> 4 حصص شهرياً (حصة أسبوعياً)</li>
-                    <li><i class="fa-solid fa-check"></i> مدة الحصة 45 دقيقة</li>
-                    <li><i class="fa-solid fa-check"></i> تحفيظ ومراجعة فردية</li>
-                    <li><i class="fa-solid fa-check"></i> متابعة مع معلم/معلمة مجازين</li>
-                </ul>
-                <a href="https://wa.me/201025148353?text=أود%20الاشتراك%20في%20الباقة%20الأساسية" class="btn-green">اشترك الآن</a>
+                <div>
+                    <h4>الباقة الاقتصادية</h4>
+                    <div class="price">150 <span>ج.م / شهرياً</span></div>
+                    <ul class="price-features">
+                        <li><i class="fa-solid fa-check"></i> 4 حلقات شهرياً</li>
+                        <li><i class="fa-solid fa-book-quran"></i> حفظ وتصحيح تلاوة وتجويد</li>
+                        <li><i class="fa-solid fa-scroll"></i> شرح الأحاديث النبوية الشريفة</li>
+                        <li><i class="fa-solid fa-clock"></i> مدة الحصة: من 30 إلى 45 دقيقة</li>
+                    </ul>
+                </div>
+                <a href="https://wa.me/201025148353?text=السلام%20عليكم،%20أود%20الاشتراك%20في%20الباقة%20الاقتصادية%20(150%20جنيه%20-%204%20حلقات)" class="btn-green">اشترك الآن</a>
             </div>
 
             <div class="price-card popular">
                 <div class="badge">الأكثر طلباً</div>
-                <h4>الباقة المتقدمة</h4>
-                <div class="price">750 <span>ج.م / شهرياً</span></div>
-                <ul class="price-features">
-                    <li><i class="fa-solid fa-check"></i> 8 حصص شهرياً (حصتين أسبوعياً)</li>
-                    <li><i class="fa-solid fa-check"></i> مدة الحصة 45 دقيقة</li>
-                    <li><i class="fa-solid fa-check"></i> حفظ + تصحيح تلاوة وتجويد</li>
-                    <li><i class="fa-solid fa-check"></i> تقارير متابعة دورية</li>
-                </ul>
-                <a href="https://wa.me/201025148353?text=أود%20الاشتراك%20في%20الباقة%20المتقدمة" class="btn-gold">اشترك الآن</a>
+                <div>
+                    <h4>الباقة الأساسية</h4>
+                    <div class="price">300 <span>ج.م / شهرياً</span></div>
+                    <ul class="price-features">
+                        <li><i class="fa-solid fa-check"></i> 8 حلقات شهرياً</li>
+                        <li><i class="fa-solid fa-book-quran"></i> حفظ وتصحيح تلاوة وتجويد</li>
+                        <li><i class="fa-solid fa-scroll"></i> شرح الأحاديث النبوية الشريفة</li>
+                        <li><i class="fa-solid fa-clock"></i> مدة الحصة: من 30 إلى 45 دقيقة</li>
+                    </ul>
+                </div>
+                <a href="https://wa.me/201025148353?text=السلام%20عليكم،%20أود%20الاشتراك%20في%20الباقة%20الأساسية%20(300%20جنيه%20-%208%20حلقات)" class="btn-gold">اشترك الآن</a>
             </div>
 
             <div class="price-card">
-                <h4>باقة المكثف</h4>
-                <div class="price">1100 <span>ج.م / شهرياً</span></div>
-                <ul class="price-features">
-                    <li><i class="fa-solid fa-check"></i> 12 حصة شهرياً (3 حصص أسبوعياً)</li>
-                    <li><i class="fa-solid fa-check"></i> مدة الحصة 60 دقيقة</li>
-                    <li><i class="fa-solid fa-check"></i> برنامج مكثف للحفظ والمراجعة</li>
-                    <li><i class="fa-solid fa-check"></i> اختبارات وتقييمات مستمرة</li>
-                </ul>
-                <a href="https://wa.me/201025148353?text=أود%20الاشتراك%20في%20الباقة%20المكثفة" class="btn-green">اشترك الآن</a>
+                <div>
+                    <h4>الباقة المتميزة</h4>
+                    <div class="price">430 <span>ج.م / شهرياً</span></div>
+                    <ul class="price-features">
+                        <li><i class="fa-solid fa-check"></i> 12 حلقه شهرياً</li>
+                        <li><i class="fa-solid fa-book-quran"></i> حفظ وتصحيح تلاوة وتجويد</li>
+                        <li><i class="fa-solid fa-scroll"></i> شرح الأحاديث النبوية الشريفة</li>
+                        <li><i class="fa-solid fa-clock"></i> مدة الحصة: من 30 إلى 45 دقيقة</li>
+                    </ul>
+                </div>
+                <a href="https://wa.me/201025148353?text=السلام%20عليكم،%20أود%20الاشتراك%20في%20الباقة%20المتميزة%20(430%20جنيه%20-%2012%20حلقه)" class="btn-green">اشترك الآن</a>
+            </div>
+
+            <div class="price-card">
+                <div>
+                    <h4>الباقة المكثفة</h4>
+                    <div class="price">550 <span>ج.م / شهرياً</span></div>
+                    <ul class="price-features">
+                        <li><i class="fa-solid fa-check"></i> 16 حلقه شهرياً</li>
+                        <li><i class="fa-solid fa-book-quran"></i> حفظ وتصحيح تلاوة وتجويد</li>
+                        <li><i class="fa-solid fa-scroll"></i> شرح الأحاديث النبوية الشريفة</li>
+                        <li><i class="fa-solid fa-clock"></i> مدة الحصة: من 30 إلى 45 دقيقة</li>
+                    </ul>
+                </div>
+                <a href="https://wa.me/201025148353?text=السلام%20عليكم،%20أود%20الاشتراك%20في%20الباقة%20المكثفة%20(550%20جنيه%20-%2016%20حلقه)" class="btn-green">اشترك الآن</a>
             </div>
         </div>
     </section>
@@ -474,7 +505,7 @@
             </div>
         </a>
 
-        <a href="https://wa.me/201025148353" class="whatsapp-float" target="_blank">
+        <a href="https://wa.me/201025148353?text=السلام%20عليكم،%20أود%20التواصل%20مع%20أكاديمية%20المحمود" class="whatsapp-float" target="_blank">
             <div>
                 تواصل عبر واتساب<br>
                 <span style="font-weight: 400;">01025148353</span>
@@ -505,16 +536,25 @@
             }
         }
 
-        // تشغيل الصوت تلقائياً مع أول لمسة أو ضغطة للعميل على الصفحة
-        document.addEventListener('click', function startAudio() {
-            if (audio.paused) {
-                audio.play().then(() => {
+        window.addEventListener('load', () => {
+            let playPromise = audio.play();
+            if (playPromise !== undefined) {
+                playPromise.then(_ => {
                     playBtn.innerHTML = '<i class="fa-solid fa-pause"></i> إيقاف مؤقت';
-                }).catch(() => {});
+                }).catch(error => {
+                    const autoPlayOnInteraction = () => {
+                        audio.play();
+                        playBtn.innerHTML = '<i class="fa-solid fa-pause"></i> إيقاف مؤقت';
+                        window.removeEventListener('click', autoPlayOnInteraction);
+                        window.removeEventListener('touchstart', autoPlayOnInteraction);
+                        window.removeEventListener('scroll', autoPlayOnInteraction);
+                    };
+                    window.addEventListener('click', autoPlayOnInteraction);
+                    window.addEventListener('touchstart', autoPlayOnInteraction);
+                    window.addEventListener('scroll', autoPlayOnInteraction);
+                });
             }
-            document.removeEventListener('click', startAudio);
-        }, { once: true });
+        });
     </script>
 </body>
 </html>
-
